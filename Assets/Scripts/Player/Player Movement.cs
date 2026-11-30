@@ -24,13 +24,35 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         // Movement here
+        float verticalInput = 0f;
         if (gameManager.isInMenu == false)
         {
-            Vector2 input = moveAction.ReadValue<Vector2>();
-            input.x = 0;
-            rb.linearVelocity = input * speed;
-            testCurrentSpeed = rb.linearVelocity.magnitude;
+            if (Touchscreen.current != null)
+            {
+                foreach (var touch in Touchscreen.current.touches)
+                {
+                    if (touch.press.isPressed)
+                    {
+                        float touchX = touch.position.ReadValue().x;
+
+                        if (touchX < Screen.width / 2f)
+                        {
+                            verticalInput = 1f;
+                        }
+                        else
+                        {
+                            verticalInput = -1f;
+                        }
+
+                        break;
+                    }
+                }
+            }
         }
+
+        rb.linearVelocity = new Vector2(0, verticalInput * speed.y);
+
+        testCurrentSpeed = rb.linearVelocity.magnitude;
 
         // Detection for cars to decide when honking
         gameManager.isHonking =
