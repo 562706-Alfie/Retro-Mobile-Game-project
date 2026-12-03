@@ -8,4 +8,5 @@ public class PlayerSO : ScriptableObject
     public Vector3 bottomRespawnLocation;
     public bool respawnBottom;
     public Vector3 currentRespawnPoint;
+    public Vector3 playerPosition;
 }

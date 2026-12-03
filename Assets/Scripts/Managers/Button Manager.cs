@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class ButtonManager : MonoBehaviour
+public class ButtonManager : GameManager
 {
     public void Play()
     {
@@ -20,6 +20,12 @@ public class ButtonManager : MonoBehaviour
     public void UnPauseButton()
     {
         Time.timeScale = 1.0f;
+    }
+    public void GameOver()
+    {
+        PauseButton();
+        gameOver.SetActive(true);
+        pauseButton.SetActive(false);
     }
     public void ExitLevel()
     {

@@ -6,12 +6,14 @@ public class VehicleScript : MonoBehaviour
     public VehicleSO carData;
     public LaneSO laneData;
     public Rigidbody2D rb;
+    public SpriteRenderer childSprite;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-    }
+        childSprite = GetComponentInChildren<SpriteRenderer>();
+}
 
     // Update is called once per frame
     void Update()
@@ -19,6 +21,7 @@ public class VehicleScript : MonoBehaviour
         if (transform.position.y > 0)
         {
             rb.linearVelocity = new Vector2(carData.speed.x, 0);
+            childSprite.flipY = true;
         }
         else
         {

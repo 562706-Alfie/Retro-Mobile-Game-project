@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
     public GameManagerSO gameManager;
     public PlayerSO playerData;
     public AudioManagerSO audioManager;
+    public ButtonManager buttonManager;
 
     public Camera cam = Camera.main;
 
@@ -13,6 +14,8 @@ public class GameManager : MonoBehaviour
     public GameObject timerGameObject;
     public GameObject scoreGameObject;
     public GameObject pauseButton;
+    public GameObject gameOver;
+    public GameObject player;
 
     public GameObject Group1;
     public GameObject Group2;
@@ -66,10 +69,16 @@ public class GameManager : MonoBehaviour
             pauseButton.SetActive(false);
             timerAmount = 180;
         }
+
+        if (timerAmount < 0)
+        {
+            buttonManager.GameOver();
+        }
     }
     public void CameraMainMenu()
     {
         gameManager.isInMenu = true;
+        player.transform.position = new Vector3(0, -12, 0);
         cam.transform.position = new Vector3(0, 0, -10);
         playerData.respawnTop = true;
         mainMenu.SetActive(true);

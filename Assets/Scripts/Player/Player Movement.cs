@@ -11,9 +11,10 @@ public class PlayerMovement : MonoBehaviour
    public PlayerSO playerData;
    public GameManagerSO gameManager;
 
-    [SerializeField] private float testCurrentSpeed;
+   [SerializeField] private float testCurrentSpeed;
+   [SerializeField] private Animator animator;    
 
-    InputAction moveAction;
+   InputAction moveAction;
 
     void Start()
     {
@@ -49,10 +50,30 @@ public class PlayerMovement : MonoBehaviour
                 }
             }
         }
-
         rb.linearVelocity = new Vector2(0, verticalInput * speed.y);
-
         testCurrentSpeed = rb.linearVelocity.magnitude;
+        playerData.playerPosition = rb.position;
+
+        // Animations
+        if (rb.linearVelocity.y > 0)
+        {
+            animator.SetBool("isWalkingForward", true);
+            animator.SetBool("isWalkingBackwards", false);
+            animator.SetBool("isIdle", false);
+        }
+        if (rb.linearVelocity.y < 0)
+        {
+            animator.SetBool("isWalkingBackwards", true);
+            animator.SetBool("isWalkingForward", false);
+            animator.SetBool("isIdle", false);
+        }
+        if (rb.linearVelocity.y < 1 && rb.linearVelocity.y > -1)
+        {
+            animator.SetBool("isIdle", true);
+            animator.SetBool("isWalkingBackwards", false);
+            animator.SetBool("isWalkingForward", false);
+        }
+
 
         // Detection for cars to decide when honking
         gameManager.isHonking =
