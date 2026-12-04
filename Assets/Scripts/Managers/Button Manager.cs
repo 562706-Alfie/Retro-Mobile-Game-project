@@ -31,4 +31,16 @@ public class ButtonManager : GameManager
     {
         Time.timeScale = 1.0f;
     }
+    public void ClickSFX()
+    {
+        audioManager.PlaySound(9);
+    }
+    public void BackSFX()
+    {
+        audioManager.PlaySound(10);
+    }
+    public void HoverSFX()
+    {
+        audioManager.PlaySound(11);
+    }
 }

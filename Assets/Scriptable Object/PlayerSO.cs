@@ -9,4 +9,7 @@ public class PlayerSO : ScriptableObject
     public bool respawnBottom;
     public Vector3 currentRespawnPoint;
     public Vector3 playerPosition;
+
+    public float footstepsTimer;
+    public float footstepsCooldown;
 }

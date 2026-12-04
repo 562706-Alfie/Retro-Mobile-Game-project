@@ -16,3 +16,48 @@ MonoBehaviour:
   - soundName: Main Theme
     audioClip: {fileID: 8300000, guid: cbc72e08a38e38746be43c89653c98b9, type: 3}
     loop: 1
+  - soundName: Collectable
+    audioClip: {fileID: 8300000, guid: c0380986ff542414799bca06a646ce85, type: 3}
+    loop: 0
+  - soundName: Death
+    audioClip: {fileID: 8300000, guid: 5f2106152ecfdd34aa857162f37e8617, type: 3}
+    loop: 0
+  - soundName: Footstep
+    audioClip: {fileID: 8300000, guid: 19ac930ce83601441bf2cb280c3c8f3f, type: 3}
+    loop: 0
+  - soundName: Horn
+    audioClip: {fileID: 8300000, guid: 3967b6489b35fa948b94cd93cfbe3dc1, type: 3}
+    loop: 0
+  - soundName: Level Complete
+    audioClip: {fileID: 8300000, guid: eff07f4d775d73c4dbe7ec428c8d813a, type: 3}
+    loop: 0
+  - soundName: Log Jump
+    audioClip: {fileID: 8300000, guid: ef6844f57e38b8143904d4174ccffe9e, type: 3}
+    loop: 0
+  - soundName: Railroad
+    audioClip: {fileID: 8300000, guid: 0846c0fa94edb6a42bf70eebc8f4afbb, type: 3}
+    loop: 0
+  - soundName: Truck Horn
+    audioClip: {fileID: 8300000, guid: 94b801b98dc8c9e4497e6edbe3b55da6, type: 3}
+    loop: 0
+  - soundName: UI Enter
+    audioClip: {fileID: 8300000, guid: b2c297c0d9b562f408dbc6abeb31f75d, type: 3}
+    loop: 0
+  - soundName: UI Return
+    audioClip: {fileID: 8300000, guid: 1d8e8242e615ceb4899ac036a83b6d7e, type: 3}
+    loop: 0
+  - soundName: UI Hover
+    audioClip: {fileID: 8300000, guid: 18550ef2688ceba40a22d38d12a84e6a, type: 3}
+    loop: 0
+  - soundName: Special Car
+    audioClip: {fileID: 8300000, guid: cbe178b678c5eb34da575b529589c2e2, type: 3}
+    loop: 0
+  - soundName: Clock Tick
+    audioClip: {fileID: 8300000, guid: 11e4c9703b6b30548b19d40644b7358e, type: 3}
+    loop: 0
+  - soundName: Vehicle Engine
+    audioClip: {fileID: 8300000, guid: 6e1f05d1a3b600e439ee898ddba4a10e, type: 3}
+    loop: 0
+  - soundName: Main Menu Song
+    audioClip: {fileID: 8300000, guid: 875b5e05e55b78f439a3fd4f2308cde9, type: 3}
+    loop: 1

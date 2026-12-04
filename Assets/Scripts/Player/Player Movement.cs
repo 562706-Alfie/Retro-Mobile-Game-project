@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
 using UnityEditor.U2D.Aseprite;
 using UnityEngine;
@@ -10,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
 
    public PlayerSO playerData;
    public GameManagerSO gameManager;
+   public AudioManagerSO audioManager;
 
    [SerializeField] private float testCurrentSpeed;
    [SerializeField] private Animator animator;    
@@ -19,7 +21,6 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        //audioManager.PlayMusic();
         moveAction = InputSystem.actions.FindAction("Move");
     }
     void Update()
@@ -74,12 +75,43 @@ public class PlayerMovement : MonoBehaviour
             animator.SetBool("isWalkingForward", false);
         }
 
+        // Footsteps Sound
+        if (Mathf.Abs(rb.linearVelocity.y) > 0.1f)
+        {
+            FootstepsSound();
+        }
+        else
+        {
+            playerData.footstepsTimer = 0;
+        }
 
         // Detection for cars to decide when honking
-        gameManager.isHonking =
-            Physics2D.Raycast(transform.position, Vector2.left, 5f, LayerMask.GetMask("Vehicle")) ||
-            Physics2D.Raycast(transform.position, Vector2.right, 5f, LayerMask.GetMask("Vehicle")); // Starting point, direction, distance, what layers the raycasts hit
-           // Raycast might hit vehicle moving away, could add invisible 2d sprite which blocks the cast
+        if (transform.position.y > 0)
+        {
+            // Player is above 0: activate left raycast
+            gameManager.isHonking = Physics2D.Raycast(
+                transform.position,
+                Vector2.left,
+                5f,
+                LayerMask.GetMask("Vehicle")
+            );
+        }
+        else if (transform.position.y < 0)
+        {
+            // Player is below 0: activate right raycast
+            gameManager.isHonking = Physics2D.Raycast(
+                transform.position,
+                Vector2.right,
+                5f,
+                LayerMask.GetMask("Vehicle")
+            );
+        }
+        else
+        {
+            gameManager.isHonking = false;
+        }
+        
+        // Starting point, direction, distance, what layers the raycasts hit
 
         // Respawn and score
         if (transform.position.y > 11.10)
@@ -87,6 +119,7 @@ public class PlayerMovement : MonoBehaviour
             if (playerData.respawnTop == true)
             {
                 gameManager.crossingCount++;
+                audioManager.PlaySound(1);
                 playerData.respawnTop = false;
                 playerData.respawnBottom = true;
             }
@@ -97,6 +130,7 @@ public class PlayerMovement : MonoBehaviour
             if (playerData.respawnBottom == true)
             {
                 gameManager.crossingCount++;
+                audioManager.PlaySound(1);
                 playerData.respawnTop = true;
                 playerData.respawnBottom = false;
             }
@@ -108,7 +142,20 @@ public class PlayerMovement : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Vehicle"))
         {
+            audioManager.PlaySound(2);
             transform.position = playerData.currentRespawnPoint;
+        }
+    }
+    private void FootstepsSound()
+    {
+        if (playerData.footstepsTimer > 0)
+        {
+            playerData.footstepsTimer -= Time.deltaTime;
+        }
+        else
+        {
+            audioManager.PlaySound(3);
+            playerData.footstepsTimer = playerData.footstepsCooldown;
         }
     }
 }

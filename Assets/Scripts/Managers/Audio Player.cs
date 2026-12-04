@@ -23,11 +23,15 @@ public class AudioPlayer : MonoBehaviour
     {
         Debug.Log("AudioPlayer received: " + clip.name);
 
-        audioSource.Stop();
-        audioSource.clip = clip;
-        audioSource.loop = loop;
-        audioSource.Play();
-
-        Debug.Log("AudioSource playing: " + audioSource.isPlaying);
+        if (loop)
+        {
+            audioSource.clip = clip;
+            audioSource.loop = true;
+            audioSource.Play();
+        }
+        else
+        {
+            audioSource.PlayOneShot(clip);
+        }
     }
 }
