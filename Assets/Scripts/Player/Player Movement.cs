@@ -27,30 +27,29 @@ public class PlayerMovement : MonoBehaviour
     {
         // Movement here
         float verticalInput = 0f;
+
         if (gameManager.isInMenu == false)
         {
             if (Touchscreen.current != null)
             {
-                foreach (var touch in Touchscreen.current.touches)
+                var touch = Touchscreen.current.primaryTouch;
+
+                if (touch.press.isPressed)
                 {
-                    if (touch.press.isPressed)
+                    float touchX = touch.position.ReadValue().x;
+
+                    if (touchX < Screen.width / 2f)
                     {
-                        float touchX = touch.position.ReadValue().x;
-
-                        if (touchX < Screen.width / 2f)
-                        {
-                            verticalInput = 1f;
-                        }
-                        else
-                        {
-                            verticalInput = -1f;
-                        }
-
-                        break;
+                        verticalInput = 1f;
+                    }
+                    else
+                    {
+                        verticalInput = -1f;
                     }
                 }
             }
         }
+
         rb.linearVelocity = new Vector2(0, verticalInput * speed.y);
         testCurrentSpeed = rb.linearVelocity.magnitude;
         playerData.playerPosition = rb.position;
