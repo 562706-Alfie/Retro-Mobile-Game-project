@@ -3,11 +3,16 @@ using Unity.VisualScripting;
 using UnityEditor.U2D.Aseprite;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.EnhancedTouch;
+using Touch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
 public class PlayerMovement : MonoBehaviour
 {
    public Vector2 speed;
    public Rigidbody2D rb;
+
+   public HoldButton upButton;
+   public HoldButton downButton;
 
    public PlayerSO playerData;
    public GameManagerSO gameManager;
@@ -17,6 +22,8 @@ public class PlayerMovement : MonoBehaviour
    [SerializeField] private Animator animator;    
 
    InputAction moveAction;
+    void OnEnable() { EnhancedTouchSupport.Enable(); }
+    void OnDisable() { EnhancedTouchSupport.Disable(); }
 
     void Start()
     {
@@ -28,26 +35,10 @@ public class PlayerMovement : MonoBehaviour
         // Movement here
         float verticalInput = 0f;
 
-        if (gameManager.isInMenu == false)
+        if (!gameManager.isInMenu)
         {
-            if (Touchscreen.current != null)
-            {
-                var touch = Touchscreen.current.primaryTouch;
-
-                if (touch.press.isPressed)
-                {
-                    float touchX = touch.position.ReadValue().x;
-
-                    if (touchX < Screen.width / 2f)
-                    {
-                        verticalInput = 1f;
-                    }
-                    else
-                    {
-                        verticalInput = -1f;
-                    }
-                }
-            }
+            if (upButton.IsHeld) verticalInput += 1f;
+            if (downButton.IsHeld) verticalInput -= 1f;
         }
 
         rb.linearVelocity = new Vector2(0, verticalInput * speed.y);
